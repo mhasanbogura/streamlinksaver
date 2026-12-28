@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "StreamLink Saver",
+  "version": "1.9.21",
+  "description": "Save a media URL from any webpage as a .strm file.",
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "downloads",
+    "notifications",
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "scripts": [
+      "config.js",
+      "firefox-background.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "link-label-capture.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "64": "icon64.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "64": "icon64.png"
+    },
+    "default_title": "StreamLink Saver",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "streamlinksaver@mhasanbogura.github.io",
+      "strict_min_version": "109.0"
+    }
+  }
+}
